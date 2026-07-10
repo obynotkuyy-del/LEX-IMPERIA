@@ -89,7 +89,6 @@
                     <a href="#home" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Home</a>
                     <a href="#tentang" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Tentang Kami</a>
                     <a href="#layanan" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Layanan</a>
-                    <!-- Mengubah href desktop menjadi #kelompok -->
                     <a href="#kelompok" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kelompok</a>
                     <a href="#kontak" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kontak</a>
                 </div>
@@ -109,7 +108,6 @@
             <a href="#home" class="block text-neutral-300 hover:text-white font-medium py-2">Home</a>
             <a href="#tentang" class="block text-neutral-300 hover:text-white font-medium py-2">Tentang Kami</a>
             <a href="#layanan" class="block text-neutral-300 hover:text-white font-medium py-2">Layanan</a>
-            <!-- Tetap #kelompok sesuai permintaan -->
             <a href="#kelompok" class="block text-neutral-300 hover:text-white font-medium py-2">Kelompok</a>
             <a href="#kontak" class="block text-neutral-300 hover:text-white font-medium py-2">Kontak</a>
             <a href="#daftar" class="block bg-red-600 text-center text-white font-semibold py-2.5 rounded text-sm tracking-wide">Konsultasi Sekarang</a>
@@ -249,7 +247,7 @@
                             <h3 class="brand-font text-2xl font-bold text-black mb-4 uppercase tracking-wide">Misi</h3>
                             <ul class="space-y-3 text-neutral-600">
                                 <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Menyediakan jasa representasi hukum berkualitas internasional dengan kearifan lokal.</li>
-                                <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Mengedepankan jalur resolusi konflik yang efektif, bermartabat, dan efisien bagi klien.</li>
+                                <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Mengedepapan jalur resolusi konflik yang efektif, bermartabat, dan efisien bagi klien.</li>
                                 <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Berkontribusi aktif pada pembaruan tata hukum nasional melalui edukasi publik.</li>
                             </ul>
                         </div>
@@ -306,7 +304,7 @@
         </div>
 
 
-        <!-- PERBAIKAN 1: Mengubah ID kontainer menjadi page-kelompok agar sinkron dengan sistem -->
+        <!-- ID Kontainer ini sekarang page-kelompok (Sinkron dengan tombol) -->
         <div id="page-kelompok" class="page-fade-pop hidden">
             <section class="bg-black text-white py-16">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -402,9 +400,10 @@
                                         <i class="fa-solid fa-phone text-red-500 mr-4 text-base"></i>
                                         <a href="https://wa.me/6281219849905" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">+6281219849905</a>
                                     </div>
+                                    <!-- Bagian Email Utama: Ditambahkan id khusus -->
                                     <div class="flex items-center">
                                         <i class="fa-solid fa-envelope text-red-500 mr-4 text-base"></i>
-                                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Obynotkuyy@gmail.com" target="_blank" rel="noopener noreferrer"class="hover:text-red-500" transition>Obynotkuyy@gmail.com</a>
+                                        <a id="email-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">Obynotkuyy@gmail.com</a>
                                     </div>
                                 </div>
                             </div>
@@ -506,7 +505,8 @@
                 </div>
                 <div class="flex justify-center space-x-6 text-neutral-400">
                     <a href="https://wa.me/6281219849905?text=Halo%20Lex%20Imperia,%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20hukum." target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=obynotkuyy@gmail.com&su=Konsultasi%20Hukum&body=Halo,%20saya%20ingin%20berkonsultasi." target="_blank" class="hover:text-red-500 transition"><i class="fa-solid fa-envelope text-lg"></i></a>
+                    <!-- Bagian Email Footer: Ditambahkan id khusus -->
+                    <a id="email-footer-link" href="#" target="_blank" class="hover:text-red-500 transition"><i class="fa-solid fa-envelope text-lg"></i></a>
                     <a href="https://www.instagram.com/idoyyskna_23/" target="_blank" class="hover:text-red-500 transition"><i class="fa-brands fa-instagram text-lg"></i></a>
                 </div>
                <div class="flex justify-end text-neutral-500 text-xs">
@@ -522,13 +522,11 @@
     </footer>
 
     <script>
-        // --- 1. CONFIG ROUTING & MAPPING PERBAIKAN ---
-        // PERBAIKAN 1: Mengubah 'tim' menjadi 'kelompok' pada sistem routing data javascript
+        // --- 1. CONFIG ROUTING & SYSTEM MAPPING ---
         const pages = ['home', 'tentang', 'layanan', 'kelompok', 'kontak', 'daftar'];
         const loadingOverlay = document.getElementById('loading-overlay');
 
         function navigateTo(targetPage) {
-            // Validasi: Jika halaman target tidak valid atau kosong, paksa ke 'home' untuk cegah layar putih/error
             if (!pages.includes(targetPage)) {
                 targetPage = 'home';
             }
@@ -561,7 +559,6 @@
             const desktopLinks = document.querySelectorAll('.nav-link');
             const mobileLinks = document.querySelectorAll('#mobile-menu a');
             
-            // PERBAIKAN 1: Update mapping index 'kelompok'
             const menuMapping = { 'home': 0, 'tentang': 1, 'layanan': 2, 'kelompok': 3, 'kontak': 4 };
             const activeIndex = menuMapping[activePage];
 
@@ -583,14 +580,12 @@
             });
         }
 
-        // --- PERBAIKAN 2: ANTISIPASI REFRESH HALAMAN (CEGAH KOTAK PUTIH / ERROR) ---
+        // --- ANTI REFRESH (SISTEM DETEKSI CEGAH KOTAK PUTIH KOSONG) ---
         function checkAndRouteHash() {
-            // Mengambil hash setelah simbol '#', jika kosong atau tidak valid default ke 'home'
             const currentHash = window.location.hash.replace('#', '').trim();
             if (pages.includes(currentHash)) {
                 navigateTo(currentHash);
             } else {
-                // Jika user me-refresh di halaman kosong atau mengetik sembarang hash, paksa kembali ke home secara visual & url
                 window.location.hash = '#home';
                 navigateTo('home');
             }
@@ -598,9 +593,33 @@
 
         window.addEventListener('hashchange', checkAndRouteHash);
 
-        // Dieksekusi otomatis pertama kali saat refresh browser / halaman baru dibuka
+        // --- LOGIKA DETEKSI SMART EMAIL LINK (MOBILE APP vs DESKTOP BROWSER) ---
+        function setupSmartEmailLinks() {
+            const contactEmail = document.getElementById('email-contact-link');
+            const footerEmail = document.getElementById('email-footer-link');
+            
+            // Cek user agent perangkat genggam
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            const applyEmailHref = (element) => {
+                if (!element) return;
+                if (isMobile) {
+                    // Menggunakan mailto: agar handphone otomatis membuka aplikasi Gmail / Email default bawaan HP
+                    element.setAttribute('href', 'mailto:Obynotkuyy@gmail.com?subject=Konsultasi%20Hukum%20Lex%20Imperia');
+                    element.removeAttribute('target'); // Hapus blank target agar tidak meninggalkan browser tab putih kosong
+                } else {
+                    // Jika di komputer/desktop, tetap buka via situs web resmi gmail tab baru
+                    element.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=Obynotkuyy@gmail.com&su=Konsultasi%20Hukum%20Lex%20Imperia');
+                }
+            };
+
+            applyEmailHref(contactEmail);
+            applyEmailHref(footerEmail);
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             checkAndRouteHash();
+            setupSmartEmailLinks();
         });
 
         // --- 2. MOBILE MENU INTERACTION ---
