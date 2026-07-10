@@ -247,7 +247,7 @@
                                 </li>
                                 <li class="flex items-start group">
                                     <i class="fa-solid fa-check text-red-600 mt-1 mr-3 group-hover:scale-125 transition"></i>
-                                    <div><strong class="text-black dark:text-white block">Integritas & Transparansi</strong>Seluruh proses penanganan perkara dilakukan secara terbuka, profesional, dan tanpa biaya tersembunyi</div>
+                                    <div><strong class="text-black dark:text-white block">Integritas & Transparansi</strong>Seluruh proses penanganan perkara dilakukan secara terbuka, profesional, and tanpa biaya tersembunyi</div>
                                 </li>
                                 <li class="flex items-start group">
                                     <i class="fa-solid fa-check text-red-600 mt-1 mr-3 group-hover:scale-125 transition"></i>
@@ -278,6 +278,7 @@
         </div>
 
 
+        <!-- ================= BAGIAN LAYANAN HUKUM (DENGAN DETAIL POP-UP INTERAKTIF) ================= -->
         <div id="page-layanan" class="page-fade-pop hidden">
             <section class="bg-black text-white py-16">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -288,41 +289,207 @@
 
             <section class="py-24 bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Grid Kartu Layanan -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- Animasi Hover Pop & Highlight Icon pada Service Card -->
-                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                        
+                        <!-- 1. Hukum Keluarga -->
+                        <div onclick="openServiceDetail('keluarga')" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm cursor-pointer">
                             <div class="w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition duration-300"><i class="fa-solid fa-users"></i></div>
                             <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Keluarga</h3>
-                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Penanganan perkara perceraian, sengketa hak asuh anak, pembagian harta gono-gini, adopsi, serta pembuatan perjanjian pranikah (*prenuptial agreement*).</p>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-4">Penanganan perkara perceraian, sengketa hak asuh anak, pembagian harta gono-gini, adopsi, serta pembuatan perjanjian pranikah.</p>
+                            <span class="text-xs uppercase font-bold tracking-wider text-red-600 dark:text-red-400 group-hover:underline">Klik untuk Detail &rarr;</span>
                         </div>
-                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+
+                        <!-- 2. Hukum Perdata -->
+                        <div onclick="openServiceDetail('perdata')" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm cursor-pointer">
                             <div class="w-12 h-12 bg-black dark:bg-neutral-900 text-white flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 transition duration-300"><i class="fa-solid fa-scale-balanced"></i></div>
                             <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Perdata</h3>
-                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Pendampingan dalam sengketa wanprestasi, perbuatan melawan hukum (PMH), sengketa lahan kepemilikan tanah, hingga urusan waris and hibah.</p>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-4">Pendampingan dalam sengketa wanprestasi, perbuatan melawan hukum (PMH), sengketa lahan kepemilikan tanah, hingga urusan waris and hibah.</p>
+                            <span class="text-xs uppercase font-bold tracking-wider text-red-600 dark:text-red-400 group-hover:underline">Klik untuk Detail &rarr;</span>
                         </div>
-                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+
+                        <!-- 3. Hukum Pidana -->
+                        <div onclick="openServiceDetail('pidana')" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm cursor-pointer">
                             <div class="w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition duration-300"><i class="fa-solid fa-shield-halved"></i></div>
                             <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Pidana</h3>
-                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Pendampingan hukum komprehensif mulai dari tahap pemeriksaan saksi/tersangka di kepolisian (BAP), kejaksaan, hingga pembelaan dalam persidangan.</p>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-4">Pendampingan hukum komprehensif mulai dari tahap pemeriksaan saksi/tersangka di kepolisian (BAP), kejaksaan, hingga pembelaan dalam persidangan.</p>
+                            <span class="text-xs uppercase font-bold tracking-wider text-red-600 dark:text-red-400 group-hover:underline">Klik untuk Detail &rarr;</span>
                         </div>
-                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+
+                        <!-- 4. Hukum Bisnis & Korporasi -->
+                        <div onclick="openServiceDetail('bisnis')" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm cursor-pointer">
                             <div class="w-12 h-12 bg-black dark:bg-neutral-900 text-white flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 transition duration-300"><i class="fa-solid fa-building"></i></div>
                             <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Bisnis & Korporasi</h3>
-                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Layanan *Corporate Legal retainer*, pembuatan & peninjauan kontrak bisnis, pengurusan investasi asing, ketenagakerjaan, hingga restrukturisasi.</p>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-4">Layanan Corporate Legal retainer, pembuatan & peninjauan kontrak bisnis, pengurusan investasi asing, ketenagakerjaan, hingga restrukturisasi.</p>
+                            <span class="text-xs uppercase font-bold tracking-wider text-red-600 dark:text-red-400 group-hover:underline">Klik untuk Detail &rarr;</span>
                         </div>
-                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+
+                        <!-- 5. Mediasi & Arbitrase -->
+                        <div onclick="openServiceDetail('mediasi')" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm cursor-pointer">
                             <div class="w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition duration-300"><i class="fa-solid fa-comments"></i></div>
                             <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Mediasi & Arbitrase</h3>
-                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Penyelesaian sengketa alternatif komersial maupun privat melalui negosiasi terstruktur guna meminimalisir eksposur publik yang merugikan.</p>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-4">Penyelesaian sengketa alternatif komersial maupun privat melalui negosiasi terstruktur guna meminimalisir eksposur publik yang merugikan.</p>
+                            <span class="text-xs uppercase font-bold tracking-wider text-red-600 dark:text-red-400 group-hover:underline">Klik untuk Detail &rarr;</span>
                         </div>
-                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+
+                        <!-- 6. Audit & Pembuatan Dokumen -->
+                        <div onclick="openServiceDetail('audit')" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm cursor-pointer">
                             <div class="w-12 h-12 bg-black dark:bg-neutral-900 text-white flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 transition duration-300"><i class="fa-solid fa-file-signature"></i></div>
                             <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Audit & Pembuatan Dokumen</h3>
-                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Pembuatan dokumen hukum formal seperti somasi, legal opinion (pendapat hukum), uji tuntas kepatuhan hukum perusahaan (*legal due diligence*).</p>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-4">Pembuatan dokumen hukum formal seperti somasi, legal opinion (pendapat hukum), uji tuntas kepatuhan hukum perusahaan (legal due diligence).</p>
+                            <span class="text-xs uppercase font-bold tracking-wider text-red-600 dark:text-red-400 group-hover:underline">Klik untuk Detail &rarr;</span>
                         </div>
+
                     </div>
                 </div>
             </section>
+
+            <!-- Structure Modal / Pop-up Detail Layanan -->
+            <div id="service-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity duration-300">
+                <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 w-full max-w-2xl rounded-md shadow-2xl overflow-hidden max-h-[90vh] flex flex-col page-fade-pop">
+                    <!-- Header Modal -->
+                    <div class="p-6 border-b border-neutral-200 dark:border-neutral-800 flex justify-between items-center bg-neutral-50 dark:bg-neutral-950">
+                        <div class="flex items-center gap-3">
+                            <div id="modal-icon" class="text-red-600 text-xl"></div>
+                            <h3 id="modal-title" class="brand-font text-xl font-bold text-black dark:text-white"></h3>
+                        </div>
+                        <button onclick="closeServiceDetail()" class="text-neutral-400 hover:text-black dark:hover:text-white text-xl focus:outline-none">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <!-- Konten Penjelasan Detail -->
+                    <div class="p-8 overflow-y-auto space-y-4 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                        <p id="modal-desc-1" class="font-medium text-black dark:text-white text-base"></p>
+                        <hr class="border-neutral-200 dark:border-neutral-800 my-2">
+                        <h4 class="font-bold text-red-600 dark:text-red-500 uppercase tracking-wider text-xs">Cakupan Penanganan Perkara:</h4>
+                        <ul id="modal-list" class="list-disc pl-5 space-y-2"></ul>
+                        <div class="bg-red-50 dark:bg-red-950/20 p-4 border-l-4 border-red-600 mt-6 rounded-r-sm">
+                            <p class="text-xs italic text-neutral-600 dark:text-neutral-400">
+                                <strong>Catatan Imunitas:</strong> Konsultasi awal untuk layanan ini akan dijaga kerahasiaannya di bawah hak imunitas advokat dan kode etik profesi Lex Imperia.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Footer Modal -->
+                    <div class="p-4 border-t border-neutral-200 dark:border-neutral-800 flex justify-end gap-3 bg-neutral-50 dark:bg-neutral-950">
+                        <button onclick="closeServiceDetail()" class="px-4 py-2 text-xs uppercase tracking-wider font-semibold border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition rounded-sm">Tutup</button>
+                        <a href="#daftar" onclick="closeServiceDetail()" class="px-5 py-2 text-xs uppercase tracking-wider font-bold bg-red-600 hover:bg-red-700 text-white transition rounded-sm flex items-center gap-2"><i class="fa-solid fa-calendar-days"></i> Ajukan Konsultasi</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tambahan Script Logika Khusus Modal Layanan -->
+            <script>
+                // Database Konten Detail Layanan Hukum
+                const serviceDetails = {
+                    keluarga: {
+                        title: "Hukum Keluarga & Kewarisan",
+                        icon: '<i class="fa-solid fa-users"></i>',
+                        desc: "Layanan litigasi maupun non-litigasi terkait siklus hukum domestik, hak asasi individu dalam hubungan perkawinan, serta manajemen aset turunan antar generasi.",
+                        list: [
+                            "Gugatan Perceraian & Cerai Talak (Litigasi Pengadilan Agama & Pengadilan Negeri)",
+                            "Sengketa Hak Asuh Anak (Hadhanah) dengan mengutamakan kepentingan terbaik anak",
+                            "Tuntutan Pembagian Harta Bersama (Gono-Gini) pasca perceraian",
+                            "Penyusunan Perjanjian Pranikah (Prenuptial) dan Perjanjian Pisah Harta pasca nikah",
+                            "Validasi dan Eksekusi Hukum Waris Islam (Faraidh) maupun Hukum Waris Perdata Barat",
+                            "Pengurusan Legalitas Adopsi Anak secara sah menurut hukum negara"
+                        ]
+                    },
+                    perdata: {
+                        title: "Hukum Perdata & Kontrak",
+                        icon: '<i class="fa-solid fa-scale-balanced"></i>',
+                        desc: "Perlindungan terhadap hak-hak keperdataan, pemulihan kerugian finansial akibat wanprestasi pihak lain, serta pengamanan aset properti berwujud milik klien.",
+                        list: [
+                            "Penanganan sengketa Wanprestasi (Cedera Janji) atas perjanjian kontrak/perikatan",
+                            "Gugatan Perbuatan Melawan Hukum (PMH) untuk pemulihan kerugian materil & immateril",
+                            "Sengketa Kepemilikan Tanah, Sengketa Lahan, dan Eksekusi Hak Tanggungan/Jaminan",
+                            "Pengurusan Hibah, Pengosongan Aset, dan Pembagian Harta Bersama non-perkawinan",
+                            "Penyusunan Surat Gugatan, Replik, Duplik, hingga Pembuktian Dokumen di Persidangan"
+                        ]
+                    },
+                    pidana: {
+                        title: "Hukum Pidana & Pembelaan",
+                        icon: '<i class="fa-solid fa-shield-halved"></i>',
+                        desc: "Pendampingan hukum yang agresif dan taktis guna memastikan hak-hak konstitusional Anda terlindungi tanpa diskriminasi dalam setiap tingkatan penegakan hukum pidana.",
+                        list: [
+                            "Pendampingan saksi, pelapor, maupun tersangka di tahap Penyelidikan & Penyidikan Kepolisian (BAP)",
+                            "Pembelaan hak terdakwa di tingkat Kejaksaan, Pengadilan Negeri, Banding, hingga Kasasi",
+                            "Penanganan Tindak Pidana Umum (Penipuan, Penggelapan, Penganiayaan, Pencemaran Nama Baik)",
+                            "Penanganan Tindak Pidana Khusus (Korupsi, UU ITE, Narkotika, Kejahatan Perbankan)",
+                            "Pengajuan permohonan Penangguhan Penahanan dan Praperadilan atas keabsahan prosedur penangkapan"
+                        ]
+                    },
+                    bisnis: {
+                        title: "Hukum Bisnis & Korporasi",
+                        icon: '<i class="fa-solid fa-building"></i>',
+                        desc: "Mitigasi risiko legal operasional perusahaan berskala nasional maupun multinasional demi memastikan ekspansi bisnis berjalan sesuai regulasi yang berlaku.",
+                        list: [
+                            "Layanan Jasa Hukum Tetap Perusahaan (Corporate Legal Retainer Services)",
+                            "Legal Draft & Review Kontrak Bisnis, Joint Venture, Franchise, dan Perjanjian Kerja Sama",
+                            "Pengurusan Perizinan Investasi Asing (PMA) dan Kepatuhan Hukum Penanaman Modal",
+                            "Pendampingan Sengketa Hubungan Industrial / Ketenagakerjaan (PHK dan Pesangon)",
+                            "Restrukturisasi Perusahaan, Merger, Akuisisi, serta penanganan Kepailitan & PKPU"
+                        ]
+                    },
+                    mediasi: {
+                        title: "Mediasi & Resolusi Konflik",
+                        icon: '<i class="fa-solid fa-comments"></i>',
+                        desc: "Penyelesaian perselisihan secara privat, terukur, dan bermartabat tanpa perlu melalui proses pengadilan formal yang memakan waktu dan berbiaya tinggi.",
+                        list: [
+                            "Bertindak sebagai Mediator Bersertifikat untuk negosiasi sengketa komersial",
+                            "Penyusunan Perjanjian Perdamaian (Dading) yang mengikat secara hukum eksekutorial",
+                            "Penyelesaian sengketa melalui jalur Arbitrase nasional (BANI) maupun internasional",
+                            "Konsiliasi sengketa bisnis antar pemegang saham demi menjaga reputasi publik perusahaan"
+                        ]
+                    },
+                    audit: {
+                        title: "Audit & Pembuatan Dokumen Hukum",
+                        icon: '<i class="fa-solid fa-file-signature"></i>',
+                        desc: "Penyusunan instrumen hukum formal dengan akurasi bahasa hukum yang ketat untuk dijadikan alat bukti kuat atau dasar keputusan strategis.",
+                        list: [
+                            "Pembuatan Surat Somasi (Teguran Hukum) resmi yang kredibel dan berdampak psikologis",
+                            "Penyusunan Legal Opinion (Pendapat Hukum tertulis) komprehensif berbasis yurisprudensi",
+                            "Pelaksanaan Legal Due Diligence (Uji Tuntas Kepatuhan Hukum korporasi/transaksi asset)",
+                            "Perancangan Akta-Akta internal, Peraturan Perusahaan, dan Dokumen Pakta Integritas"
+                        ]
+                    }
+                };
+
+                function openServiceDetail(serviceKey) {
+                    const data = serviceDetails[serviceKey];
+                    if (!data) return;
+
+                    document.getElementById('modal-title').innerText = data.title;
+                    document.getElementById('modal-icon').innerHTML = data.icon;
+                    document.getElementById('modal-desc-1').innerText = data.desc;
+
+                    const listContainer = document.getElementById('modal-list');
+                    listContainer.innerHTML = ''; // Reset list
+                    data.list.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'hover:text-black dark:hover:text-white transition';
+                        li.innerText = item;
+                        listContainer.appendChild(li);
+                    });
+
+                    const modal = document.getElementById('service-modal');
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden'; // Kunci scroll background
+                }
+
+                function closeServiceDetail() {
+                    const modal = document.getElementById('service-modal');
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = ''; // Aktifkan scroll background kembali
+                }
+
+                // Tutup modal otomatis jika user klik area gelap di luar modal
+                window.addEventListener('click', function(e) {
+                    const modal = document.getElementById('service-modal');
+                    if (e.target === modal) {
+                        closeServiceDetail();
+                    }
+                });
+            </script>
         </div>
 
 
