@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lex Imperia - Konsultasi Hukum Profesional</title>
-    <link rel="icon" href="leximperialogo.png" type="image/x-png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +23,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 9999; /* Sangat tinggi, di atas navbar */
+            z-index: 9999;
             opacity: 1;
             transition: opacity 0.4s ease-out, visibility 0.4s;
         }
@@ -45,7 +44,7 @@
             height: 64px;
             margin: 8px;
             border-radius: 50%;
-            border: 6px solid #dc2626; /* Warna Merah */
+            border: 6px solid #dc2626;
             border-color: #dc2626 transparent #dc2626 transparent;
             animation: lds-dual-ring 1.2s linear infinite;
         }
@@ -68,7 +67,6 @@
                 transform: scale(1) translateY(0);
             }
         }
-        
     </style>
 </head>
 <body class="bg-neutral-50 text-neutral-900 flex flex-col min-h-screen relative">
@@ -83,7 +81,7 @@
     <nav class="bg-black text-white sticky top-0 z-50 border-b border-red-800 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0 cursor-pointer" onclick="navigateTo('home')">
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.location.hash = '#home'">
                     <span class="brand-font text-2xl font-bold tracking-wider text-white">LEX<span class="text-red-600">IMPERIA</span></span>
                     <p class="text-[9px] uppercase tracking-[0.2em] text-neutral-400 -mt-1">Advocates & Legal Consultants</p>
                 </div>
@@ -91,7 +89,8 @@
                     <a href="#home" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Home</a>
                     <a href="#tentang" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Tentang Kami</a>
                     <a href="#layanan" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Layanan</a>
-                    <a href="#tim" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kelompok</a>
+                    <!-- Mengubah href desktop menjadi #kelompok -->
+                    <a href="#kelompok" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kelompok</a>
                     <a href="#kontak" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kontak</a>
                 </div>
                 <div class="hidden md:block">
@@ -107,9 +106,10 @@
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-neutral-900 border-b border-red-800 px-4 pt-2 pb-4 space-y-3 shadow-inner">
-            <a href="#home" class="block text-red-500 font-medium py-2">Home</a>
+            <a href="#home" class="block text-neutral-300 hover:text-white font-medium py-2">Home</a>
             <a href="#tentang" class="block text-neutral-300 hover:text-white font-medium py-2">Tentang Kami</a>
             <a href="#layanan" class="block text-neutral-300 hover:text-white font-medium py-2">Layanan</a>
+            <!-- Tetap #kelompok sesuai permintaan -->
             <a href="#kelompok" class="block text-neutral-300 hover:text-white font-medium py-2">Kelompok</a>
             <a href="#kontak" class="block text-neutral-300 hover:text-white font-medium py-2">Kontak</a>
             <a href="#daftar" class="block bg-red-600 text-center text-white font-semibold py-2.5 rounded text-sm tracking-wide">Konsultasi Sekarang</a>
@@ -306,7 +306,8 @@
         </div>
 
 
-        <div id="page-tim" class="page-fade-pop hidden">
+        <!-- PERBAIKAN 1: Mengubah ID kontainer menjadi page-kelompok agar sinkron dengan sistem -->
+        <div id="page-kelompok" class="page-fade-pop hidden">
             <section class="bg-black text-white py-16">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h1 class="brand-font text-4xl font-bold tracking-wide uppercase">Anggota Kelompok</h1>
@@ -521,53 +522,49 @@
     </footer>
 
     <script>
-        // --- 1. ROUTING LOGIC DENGAN LOADING & POP-UP ANIMATION ---
-        const pages = ['home', 'tentang', 'layanan', 'tim', 'kontak', 'daftar'];
+        // --- 1. CONFIG ROUTING & MAPPING PERBAIKAN ---
+        // PERBAIKAN 1: Mengubah 'tim' menjadi 'kelompok' pada sistem routing data javascript
+        const pages = ['home', 'tentang', 'layanan', 'kelompok', 'kontak', 'daftar'];
         const loadingOverlay = document.getElementById('loading-overlay');
 
         function navigateTo(targetPage) {
-            // A. Tampilkan Loading Overlay segera
-            loadingOverlay.classList.remove('hidden');
+            // Validasi: Jika halaman target tidak valid atau kosong, paksa ke 'home' untuk cegah layar putih/error
+            if (!pages.includes(targetPage)) {
+                targetPage = 'home';
+            }
 
-            // Sembunyikan menu mobile saat navigasi terjadi
+            loadingOverlay.classList.remove('hidden');
             document.getElementById('mobile-menu').classList.add('hidden');
 
-            // B. Berikan jeda waktu simulasi loading (misal 500ms) untuk efek visual
             setTimeout(() => {
                 pages.forEach(page => {
                     const pageEl = document.getElementById(`page-${page}`);
-                    if (page === targetPage) {
-                        pageEl.classList.remove('hidden');
-                        // Memicu ulang animasi pop-up dengan menghapus dan menambahkan kelas kembali
-                        pageEl.classList.remove('page-fade-pop');
-                        void pageEl.offsetWidth; // Mengakses offsetWidth memicu reflow DOM
-                        pageEl.classList.add('page-fade-pop');
-                    } else {
-                        pageEl.classList.add('hidden');
+                    if (pageEl) {
+                        if (page === targetPage) {
+                            pageEl.classList.remove('hidden');
+                            pageEl.classList.remove('page-fade-pop');
+                            void pageEl.offsetWidth; 
+                            pageEl.classList.add('page-fade-pop');
+                        } else {
+                            pageEl.classList.add('hidden');
+                        }
                     }
                 });
 
-                // Update status aktif warna menu di navbar desktop & mobile
                 updateActiveNavbarLinks(targetPage);
-
-                // Scroll mulus kembali ke atas
-                window.scrollTo({ top: 0, behavior: 'instant' }); // Gunakan instant karena loading sudah memberi jeda
-
-                // C. Sembunyikan Loading Overlay setelah halaman berganti
+                window.scrollTo({ top: 0, behavior: 'instant' });
                 loadingOverlay.classList.add('hidden');
-
-            }, 500); // Jeda loading (milidetik)
+            }, 400); 
         }
 
-        // (Sisa JS untuk navbar aktif, menu mobile, dan form tetap sama...)
         function updateActiveNavbarLinks(activePage) {
             const desktopLinks = document.querySelectorAll('.nav-link');
             const mobileLinks = document.querySelectorAll('#mobile-menu a');
             
+            // PERBAIKAN 1: Update mapping index 'kelompok'
             const menuMapping = { 'home': 0, 'tentang': 1, 'layanan': 2, 'kelompok': 3, 'kontak': 4 };
             const activeIndex = menuMapping[activePage];
 
-            // Reset desktop style
             desktopLinks.forEach((link, idx) => {
                 if (idx === activeIndex) {
                     link.className = "nav-link text-red-500 border-b-2 border-red-600 pb-1 transition duration-300";
@@ -576,8 +573,7 @@
                 }
             });
 
-            // Reset mobile style
-            mobileLinks.forEach((link, idx) => {
+            mobileLinks.forEach((link) => {
                 const href = link.getAttribute('href');
                 if (href === `#${activePage}`) {
                     link.className = "block text-red-500 font-medium py-2";
@@ -587,16 +583,24 @@
             });
         }
 
-        window.addEventListener('hashchange', () => {
-            const currentHash = window.location.hash.replace('#', '') || 'home';
+        // --- PERBAIKAN 2: ANTISIPASI REFRESH HALAMAN (CEGAH KOTAK PUTIH / ERROR) ---
+        function checkAndRouteHash() {
+            // Mengambil hash setelah simbol '#', jika kosong atau tidak valid default ke 'home'
+            const currentHash = window.location.hash.replace('#', '').trim();
             if (pages.includes(currentHash)) {
                 navigateTo(currentHash);
+            } else {
+                // Jika user me-refresh di halaman kosong atau mengetik sembarang hash, paksa kembali ke home secara visual & url
+                window.location.hash = '#home';
+                navigateTo('home');
             }
-        });
+        }
 
+        window.addEventListener('hashchange', checkAndRouteHash);
+
+        // Dieksekusi otomatis pertama kali saat refresh browser / halaman baru dibuka
         window.addEventListener('DOMContentLoaded', () => {
-            const initialHash = window.location.hash.replace('#', '') || 'home';
-            navigateTo(initialHash);
+            checkAndRouteHash();
         });
 
         // --- 2. MOBILE MENU INTERACTION ---
