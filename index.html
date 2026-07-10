@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lex Imperia - Konsultasi Hukum Profesional</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind Configuration untuk mengaktifkan kelas dark mode berbasis class
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
         .brand-font { font-family: 'Cinzel', serif; }
         html { scroll-behavior: smooth; }
 
@@ -67,37 +73,51 @@
                 transform: scale(1) translateY(0);
             }
         }
+
+        /* --- Animasi Kustom Berdenyut Kilau Emas pada Logo --- */
+        .logo-hover-glow:hover {
+            text-shadow: 0 0 10px rgba(220, 38, 38, 0.6);
+            transform: scale(1.02);
+        }
     </style>
 </head>
-<body class="bg-neutral-50 text-neutral-900 flex flex-col min-h-screen relative">
+<body class="bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 flex flex-col min-h-screen relative transition-colors duration-300">
 
     <div id="loading-overlay">
         <div class="flex flex-col items-center gap-4">
             <div class="lds-dual-ring"></div>
-            <span class="brand-font text-white font-bold tracking-wider text-xl">LEX<span class="text-red-600">IMPERIA</span></span>
+            <span class="brand-font text-white font-bold tracking-wider text-xl animate-pulse">LEX<span class="text-red-600">IMPERIA</span></span>
         </div>
     </div>
 
     <nav class="bg-black text-white sticky top-0 z-50 border-b border-red-800 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0 cursor-pointer" onclick="window.location.hash = '#home'">
+                <div class="flex-shrink-0 cursor-pointer logo-hover-glow transition-all duration-300" onclick="window.location.hash = '#home'">
                     <span class="brand-font text-2xl font-bold tracking-wider text-white">LEX<span class="text-red-600">IMPERIA</span></span>
                     <p class="text-[9px] uppercase tracking-[0.2em] text-neutral-400 -mt-1">Advocates & Legal Consultants</p>
                 </div>
                 <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide">
-                    <a href="#home" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Home</a>
-                    <a href="#tentang" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Tentang Kami</a>
-                    <a href="#layanan" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Layanan</a>
-                    <a href="#kelompok" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kelompok</a>
-                    <a href="#kontak" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300">Kontak</a>
+                    <a href="#home" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300 hover:scale-105 transform">Home</a>
+                    <a href="#tentang" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300 hover:scale-105 transform">Tentang Kami</a>
+                    <a href="#layanan" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300 hover:scale-105 transform">Layanan</a>
+                    <a href="#kelompok" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300 hover:scale-105 transform">Kelompok</a>
+                    <a href="#kontak" class="nav-link text-neutral-300 hover:text-white pb-1 transition duration-300 hover:scale-105 transform">Kontak</a>
                 </div>
-                <div class="hidden md:block">
-                    <a href="#daftar" class="bg-red-600 hover:bg-red-700 text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded transition duration-300 shadow-lg shadow-red-900/30">
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Tombol Fitur Spesial: Mode Gelap/Terang Desktop -->
+                    <button id="theme-toggle" class="text-neutral-300 hover:text-yellow-400 focus:outline-none p-2 text-lg transition duration-300 hover:rotate-45 transform">
+                        <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    </button>
+                    <a href="#daftar" class="bg-red-600 hover:bg-red-700 hover:scale-105 text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded transition duration-300 shadow-lg shadow-red-900/30">
                         Konsultasi Sekarang
                     </a>
                 </div>
-                <div class="md:hidden">
+                <div class="md:hidden flex items-center space-x-4">
+                    <!-- Mode Gelap/Terang Mobile -->
+                    <button id="theme-toggle-mobile" class="text-neutral-300 hover:text-yellow-400 focus:outline-none text-lg transition duration-300">
+                        <i id="theme-icon-mobile" class="fa-solid fa-moon"></i>
+                    </button>
                     <button id="mobile-menu-btn" class="text-neutral-300 hover:text-white focus:outline-none">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
@@ -118,11 +138,11 @@
 
         <div id="page-home" class="page-fade-pop hidden">
             <section class="relative bg-black text-white py-32 md:py-48 flex items-center overflow-hidden">
-                <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1920');"></div>
+                <div class="absolute inset-0 bg-cover bg-center opacity-20 scale-105 transform transition duration-[10000ms] hover:scale-100" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1920');"></div>
                 <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div class="max-w-3xl">
-                        <span class="text-red-500 uppercase tracking-widest font-semibold text-xs inline-block mb-3 border-l-2 border-red-600 pl-3">Keadilan & Integritas</span>
+                        <span class="text-red-500 uppercase tracking-widest font-semibold text-xs inline-block mb-3 border-l-2 border-red-600 pl-3 animate-pulse">Keadilan & Integritas</span>
                         <h1 class="brand-font text-4xl sm:text-6xl font-bold tracking-tight leading-tight mb-6 text-white">
                             Perlindungan Hukum <br><span class="text-red-600">Terpercaya & Presisi</span>
                         </h1>
@@ -130,8 +150,8 @@
                             Lex Imperia hadir untuk memberikan solusi hukum strategis bagi individu maupun korporasi dengan standar integritas tertinggi dan pendekatan yang berorientasi pada hasil.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-4">
-                            <a href="#daftar" class="bg-red-600 hover:bg-red-700 text-center text-white font-semibold px-8 py-4 rounded transition tracking-wide text-sm shadow-xl shadow-red-900/40">Mulai Ajukan Kasus</a>
-                            <a href="#layanan" class="border border-neutral-400 hover:border-white hover:bg-white/5 text-center text-white font-semibold px-8 py-4 rounded transition tracking-wide text-sm">Pelajari Layanan</a>
+                            <a href="#daftar" class="bg-red-600 hover:bg-red-700 hover:-translate-y-1 text-center text-white font-semibold px-8 py-4 rounded transition duration-300 tracking-wide text-sm shadow-xl shadow-red-900/40">Mulai Ajukan Kasus</a>
+                            <a href="#layanan" class="border border-neutral-400 hover:border-white hover:bg-white/5 hover:-translate-y-1 text-center text-white font-semibold px-8 py-4 rounded transition duration-300 tracking-wide text-sm">Pelajari Layanan</a>
                         </div>
                     </div>
                 </div>
@@ -139,19 +159,19 @@
             <section class="bg-neutral-900 text-white py-12 border-y border-red-900">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        <div>
+                        <div class="hover:scale-105 transform transition duration-300">
                             <p class="brand-font text-4xl font-bold text-red-500 mb-1">98%</p>
                             <p class="text-xs uppercase tracking-wider text-neutral-400">Kasus Selesai</p>
                         </div>
-                        <div>
-                            <p class="brand-font text-4xl font-bold text-white mb-1">5+</p>
+                        <div class="hover:scale-105 transform transition duration-300">
+                            <p class="brand-font text-4xl font-bold text-white mb-1">10+</p>
                             <p class="text-xs uppercase tracking-wider text-neutral-400">Tahun Pengalaman</p>
                         </div>
-                        <div>
+                        <div class="hover:scale-105 transform transition duration-300">
                             <p class="brand-font text-4xl font-bold text-red-500 mb-1">200+</p>
                             <p class="text-xs uppercase tracking-wider text-neutral-400">Klien Korporasi</p>
                         </div>
-                        <div>
+                        <div class="hover:scale-105 transform transition duration-300">
                             <p class="brand-font text-4xl font-bold text-white mb-1">24/7</p>
                             <p class="text-xs uppercase tracking-wider text-neutral-400">Respon Siaga</p>
                         </div>
@@ -159,36 +179,37 @@
                 </div>
             </section>
 
-            <section class="py-24 bg-white">
+            <section class="py-24 bg-white dark:bg-neutral-900 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-3xl mx-auto mb-16">
-                        <h2 class="brand-font text-3xl font-bold tracking-wide uppercase text-black">Fokus Utama Layanan</h2>
+                        <h2 class="brand-font text-3xl font-bold tracking-wide uppercase text-black dark:text-white">Fokus Utama Layanan</h2>
                         <div class="w-16 h-1 bg-red-600 mx-auto mt-4"></div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div class="border border-neutral-200 p-8 hover:border-black transition duration-300 bg-neutral-50 group flex flex-col justify-between">
+                        <!-- Card dengan animasi hover floating & icon expansion -->
+                        <div class="border border-neutral-200 dark:border-neutral-800 p-8 hover:border-black dark:hover:border-red-600 transition duration-300 bg-neutral-50 dark:bg-neutral-800/50 group flex flex-col justify-between hover:-translate-y-2 shadow-sm hover:shadow-md rounded-sm">
                             <div>
-                                <div class="text-red-600 text-3xl mb-6"><i class="fa-solid fa-briefcase"></i></div>
-                                <h3 class="brand-font text-xl font-bold mb-3 text-black">Hukum Bisnis & Korporasi</h3>
-                                <p class="text-neutral-600 text-sm leading-relaxed mb-6">Penanganan legalitas perusahaan, sengketa bisnis, investasi, kontrak komersial, hingga merger dan akuisisi.</p>
+                                <div class="text-red-600 text-3xl mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:translate-x-1 inline-block"><i class="fa-solid fa-briefcase"></i></div>
+                                <h3 class="brand-font text-xl font-bold mb-3 text-black dark:text-white">Hukum Bisnis & Korporasi</h3>
+                                <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-6">Penanganan legalitas perusahaan, sengketa bisnis, investasi, kontrak komersial, hingga merger dan akuisisi.</p>
                             </div>
-                            <a href="#layanan" class="text-xs uppercase font-bold tracking-wider text-black-600 group-hover:text-red-500 transition">Detail Selengkapnya →</a>
+                            <a href="#layanan" class="text-xs uppercase font-bold tracking-wider text-black dark:text-white group-hover:text-red-500 transition duration-300">Detail Selengkapnya →</a>
                         </div>
-                        <div class="border border-neutral-200 p-8 hover:border-black transition duration-300 bg-neutral-50 group flex flex-col justify-between">
+                        <div class="border border-neutral-200 dark:border-neutral-800 p-8 hover:border-black dark:hover:border-red-600 transition duration-300 bg-neutral-50 dark:bg-neutral-800/50 group flex flex-col justify-between hover:-translate-y-2 shadow-sm hover:shadow-md rounded-sm">
                             <div>
-                                <div class="text-red-600 text-3xl mb-6"><i class="fa-solid fa-gavel"></i></div>
-                                <h3 class="brand-font text-xl font-bold mb-3 text-black">Perdata & Pidana</h3>
-                                <p class="text-neutral-600 text-sm leading-relaxed mb-6">Pendampingan penuh dalam proses persidangan baik dalam sengketa hak milik, gugatan wanprestasi, maupun pembelaan pidana.</p>
+                                <div class="text-red-600 text-3xl mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12 inline-block"><i class="fa-solid fa-gavel"></i></div>
+                                <h3 class="brand-font text-xl font-bold mb-3 text-black dark:text-white">Perdata & Pidana</h3>
+                                <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-6">Pendampingan penuh dalam proses persidangan baik dalam sengketa hak milik, gugatan wanprestasi, maupun pembelaan pidana.</p>
                             </div>
-                            <a href="#layanan" class="text-xs uppercase font-bold tracking-wider text-black-600 group-hover:text-red-500 transition">Detail Selengkapnya →</a>
+                            <a href="#layanan" class="text-xs uppercase font-bold tracking-wider text-black dark:text-white group-hover:text-red-500 transition duration-300">Detail Selengkapnya →</a>
                         </div>
-                        <div class="border border-neutral-200 p-8 hover:border-black transition duration-300 bg-neutral-50 group flex flex-col justify-between">
+                        <div class="border border-neutral-200 dark:border-neutral-800 p-8 hover:border-black dark:hover:border-red-600 transition duration-300 bg-neutral-50 dark:bg-neutral-800/50 group flex flex-col justify-between hover:-translate-y-2 shadow-sm hover:shadow-md rounded-sm">
                             <div>
-                                <div class="text-red-600 text-3xl mb-6"><i class="fa-solid fa-handshake"></i></div>
-                                <h3 class="brand-font text-xl font-bold mb-3 text-black">Mediasi & Resolusi Konflik</h3>
-                                <p class="text-neutral-600 text-sm leading-relaxed mb-6">Penyelesaian perselisihan di luar jalur pengadilan formal untuk mencapai kesepakatan *win-win* yang efisien dan rahasia.</p>
+                                <div class="text-red-600 text-3xl mb-6 transition-transform duration-300 group-hover:scale-110 inline-block"><i class="fa-solid fa-handshake"></i></div>
+                                <h3 class="brand-font text-xl font-bold mb-3 text-black dark:text-white">Mediasi & Resolusi Konflik</h3>
+                                <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-6">Penyelesaian perselisihan di luar jalur pengadilan formal untuk mencapai kesepakatan *win-win* yang efisien dan rahasia.</p>
                             </div>
-                            <a href="#layanan" class="text-xs uppercase font-bold tracking-wider text-black-600 group-hover:text-red-500 transition">Detail Selengkapnya →</a>
+                            <a href="#layanan" class="text-xs uppercase font-bold tracking-wider text-black dark:text-white group-hover:text-red-500 transition duration-300">Detail Selengkapnya →</a>
                         </div>
                     </div>
                 </div>
@@ -204,49 +225,49 @@
                 </div>
             </section>
 
-            <section class="py-24 bg-white">
+            <section class="py-24 bg-white dark:bg-neutral-900 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div>
                             <span class="text-red-600 text-sm font-bold tracking-wider uppercase block mb-2">// SIAPA KAMI</span>
-                            <h2 class="brand-font text-3xl font-bold mb-6 text-black">Berdedikasi Menegakkan Hukum Secara Profesional</h2>
-                            <p class="text-neutral-600 leading-relaxed mb-4">
+                            <h2 class="brand-font text-3xl font-bold mb-6 text-black dark:text-white">Berdedikasi Menegakkan Hukum Secara Profesional</h2>
+                            <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">
                                 Didirikan dengan prinsip keadilan tanpa kompromi, Lex Imperia telah tumbuh menjadi salah satu firma hukum terpercaya. Kami memadukan wawasan hukum mendalam dengan pemahaman taktis untuk melindungi hak hukum klien kami.
                             </p>
-                            <p class="text-neutral-600 leading-relaxed">
-                                Kami percaya bahwa setiap kasus unik memerlukan strategi spesifik. Praktisi hukum kami berkomitmen memberikan transparansi penuh di setiap tahapan penanganan perkara.
+                            <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                                Kami believe bahwa setiap kasus unik memerlukan strategi spesifik. Praktisi hukum kami berkomitmen memberikan transparansi penuh di setiap tahapan penanganan perkara.
                             </p>
                         </div>
-                        <div class="bg-neutral-100 p-8 border-l-4 border-red-600 shadow-md">
-                            <h3 class="brand-font text-xl font-bold mb-4 text-black">Komitmen Kami</h3>
+                        <div class="bg-neutral-100 dark:bg-neutral-800 p-8 border-l-4 border-red-600 shadow-md rounded-r-md transition duration-300 hover:shadow-lg">
+                            <h3 class="brand-font text-xl font-bold mb-4 text-black dark:text-white">Komitmen Kami</h3>
                             <ul class="space-y-4">
-                                <li class="flex items-start">
-                                    <i class="fa-solid fa-check text-red-600 mt-1 mr-3"></i>
-                                    <div><strong class="text-black block">Pendampingan Hukum Profesional</strong> Memberikan layanan hukum yang akurat, terpercaya, dan sesuai dengan kebutuhan setiap klien.</div>
+                                <li class="flex items-start group">
+                                    <i class="fa-solid fa-check text-red-600 mt-1 mr-3 group-hover:scale-125 transition"></i>
+                                    <div><strong class="text-black dark:text-white block">Pendampingan Hukum Profesional</strong> Memberikan layanan hukum yang akurat, terpercaya, dan sesuai dengan kebutuhan setiap klien.</div>
                                 </li>
-                                <li class="flex items-start">
-                                    <i class="fa-solid fa-check text-red-600 mt-1 mr-3"></i>
-                                    <div><strong class="text-black block">Integritas & Transparansi</strong>Seluruh proses penanganan perkara dilakukan secara terbuka, profesional, dan tanpa biaya tersembunyi</div>
+                                <li class="flex items-start group">
+                                    <i class="fa-solid fa-check text-red-600 mt-1 mr-3 group-hover:scale-125 transition"></i>
+                                    <div><strong class="text-black dark:text-white block">Integritas & Transparansi</strong>Seluruh proses penanganan perkara dilakukan secara terbuka, profesional, dan tanpa biaya tersembunyi</div>
                                 </li>
-                                <li class="flex items-start">
-                                    <i class="fa-solid fa-check text-red-600 mt-1 mr-3"></i>
-                                    <div><strong class="text-black block">Solusi Hukum yang Efektif</strong> Mengutamakan penyelesaian perkara melalui strategi hukum yang tepat, efisien, dan berorientasi pada hasil.</div>
+                                <li class="flex items-start group">
+                                    <i class="fa-solid fa-check text-red-600 mt-1 mr-3 group-hover:scale-125 transition"></i>
+                                    <div><strong class="text-black dark:text-white block">Solusi Hukum yang Efektif</strong> Mengutamakan penyelesaian perkara melalui strategi hukum yang tepat, efisien, dan berorientasi pada hasil.</div>
                                 </li>
                             </ul>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-24 pt-16 border-t border-neutral-200">
-                        <div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-24 pt-16 border-t border-neutral-200 dark:border-neutral-800">
+                        <div class="hover:-translate-y-1 transition duration-300">
                             <h3 class="brand-font text-2xl font-bold text-red-600 mb-4 uppercase tracking-wide">Visi</h3>
-                            <p class="text-neutral-700 leading-relaxed italic text-lg">
+                            <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed italic text-lg">
                                 "Menjadi firma hukum garda terdepan yang diakui secara nasional atas kepemimpinan pemikiran hukum, integritas tanpa pamrih, dan kesuksesan advokasi klien."
                             </p>
                         </div>
-                        <div>
-                            <h3 class="brand-font text-2xl font-bold text-black mb-4 uppercase tracking-wide">Misi</h3>
-                            <ul class="space-y-3 text-neutral-600">
-                                <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Menyediakan jasa representasi hukum berkualitas internasional dengan kearifan lokal.</li>
+                        <div class="hover:-translate-y-1 transition duration-300">
+                            <h3 class="brand-font text-2xl font-bold text-black dark:text-white mb-4 uppercase tracking-wide">Misi</h3>
+                            <ul class="space-y-3 text-neutral-600 dark:text-neutral-300">
+                                <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold animate-ping absolute h-2 w-2 rounded-full bg-red-400 opacity-75 inline-block"></span><span class="text-red-600 mr-2 font-bold">•</span> Menyediakan jasa representasi hukum berkualitas internasional dengan kearifan lokal.</li>
                                 <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Mengedepapan jalur resolusi konflik yang efektif, bermartabat, dan efisien bagi klien.</li>
                                 <li class="flex items-baseline"><span class="text-red-600 mr-2 font-bold">•</span> Berkontribusi aktif pada pembaruan tata hukum nasional melalui edukasi publik.</li>
                             </ul>
@@ -265,38 +286,39 @@
                 </div>
             </section>
 
-            <section class="py-24 bg-neutral-50">
+            <section class="py-24 bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <div class="bg-white border border-neutral-200 p-8 shadow-sm hover:shadow-md transition">
-                            <div class="w-12 h-12 bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold rounded mb-6"><i class="fa-solid fa-users"></i></div>
-                            <h3 class="brand-font text-lg font-bold text-black mb-3">Hukum Keluarga</h3>
-                            <p class="text-neutral-600 text-sm leading-relaxed">Penanganan perkara perceraian, sengketa hak asuh anak, pembagian harta gono-gini, adopsi, serta pembuatan perjanjian pranikah (*prenuptial agreement*).</p>
+                        <!-- Animasi Hover Pop & Highlight Icon pada Service Card -->
+                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                            <div class="w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition duration-300"><i class="fa-solid fa-users"></i></div>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Keluarga</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Penanganan perkara perceraian, sengketa hak asuh anak, pembagian harta gono-gini, adopsi, serta pembuatan perjanjian pranikah (*prenuptial agreement*).</p>
                         </div>
-                        <div class="bg-white border border-neutral-200 p-8 shadow-sm hover:shadow-md transition">
-                            <div class="w-12 h-12 bg-black text-white flex items-center justify-center text-xl font-bold rounded mb-6"><i class="fa-solid fa-scale-balanced"></i></div>
-                            <h3 class="brand-font text-lg font-bold text-black mb-3">Hukum Perdata</h3>
-                            <p class="text-neutral-600 text-sm leading-relaxed">Pendampingan dalam sengketa wanprestasi, perbuatan melawan hukum (PMH), sengketa lahan kepemilikan tanah, hingga urusan waris dan hibah.</p>
+                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                            <div class="w-12 h-12 bg-black dark:bg-neutral-900 text-white flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 transition duration-300"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Perdata</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Pendampingan dalam sengketa wanprestasi, perbuatan melawan hukum (PMH), sengketa lahan kepemilikan tanah, hingga urusan waris and hibah.</p>
                         </div>
-                        <div class="bg-white border border-neutral-200 p-8 shadow-sm hover:shadow-md transition">
-                            <div class="w-12 h-12 bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold rounded mb-6"><i class="fa-solid fa-shield-halved"></i></div>
-                            <h3 class="brand-font text-lg font-bold text-black mb-3">Hukum Pidana</h3>
-                            <p class="text-neutral-600 text-sm leading-relaxed">Pendampingan hukum komprehensif mulai dari tahap pemeriksaan saksi/tersangka di kepolisian (BAP), kejaksaan, hingga pembelaan dalam persidangan.</p>
+                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                            <div class="w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition duration-300"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Pidana</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Pendampingan hukum komprehensif mulai dari tahap pemeriksaan saksi/tersangka di kepolisian (BAP), kejaksaan, hingga pembelaan dalam persidangan.</p>
                         </div>
-                        <div class="bg-white border border-neutral-200 p-8 shadow-sm hover:shadow-md transition">
-                            <div class="w-12 h-12 bg-black text-white flex items-center justify-center text-xl font-bold rounded mb-6"><i class="fa-solid fa-building"></i></div>
-                            <h3 class="brand-font text-lg font-bold text-black mb-3">Hukum Bisnis & Korporasi</h3>
-                            <p class="text-neutral-600 text-sm leading-relaxed">Layanan *Corporate Legal retainer*, pembuatan & peninjauan kontrak bisnis, pengurusan investasi asing, ketenagakerjaan, hingga restrukturisasi.</p>
+                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                            <div class="w-12 h-12 bg-black dark:bg-neutral-900 text-white flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 transition duration-300"><i class="fa-solid fa-building"></i></div>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Hukum Bisnis & Korporasi</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Layanan *Corporate Legal retainer*, pembuatan & peninjauan kontrak bisnis, pengurusan investasi asing, ketenagakerjaan, hingga restrukturisasi.</p>
                         </div>
-                        <div class="bg-white border border-neutral-200 p-8 shadow-sm hover:shadow-md transition">
-                            <div class="w-12 h-12 bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold rounded mb-6"><i class="fa-solid fa-comments"></i></div>
-                            <h3 class="brand-font text-lg font-bold text-black mb-3">Mediasi & Arbitrase</h3>
-                            <p class="text-neutral-600 text-sm leading-relaxed">Penyelesaian sengketa alternatif komersial maupun privat melalui negosiasi terstruktur guna meminimalisir eksposur publik yang merugikan.</p>
+                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                            <div class="w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition duration-300"><i class="fa-solid fa-comments"></i></div>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Mediasi & Arbitrase</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Penyelesaian sengketa alternatif komersial maupun privat melalui negosiasi terstruktur guna meminimalisir eksposur publik yang merugikan.</p>
                         </div>
-                        <div class="bg-white border border-neutral-200 p-8 shadow-sm hover:shadow-md transition">
-                            <div class="w-12 h-12 bg-black text-white flex items-center justify-center text-xl font-bold rounded mb-6"><i class="fa-solid fa-file-signature"></i></div>
-                            <h3 class="brand-font text-lg font-bold text-black mb-3">Audit & Pembuatan Dokumen</h3>
-                            <p class="text-neutral-600 text-sm leading-relaxed">Pembuatan dokumen hukum formal seperti somasi, legal opinion (pendapat hukum), uji tuntas kepatuhan hukum perusahaan (*legal due diligence*).</p>
+                        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 p-8 shadow-sm hover:shadow-lg transition duration-300 hover:-translate-y-2 group rounded-sm">
+                            <div class="w-12 h-12 bg-black dark:bg-neutral-900 text-white flex items-center justify-center text-xl font-bold rounded mb-6 group-hover:scale-110 group-hover:bg-red-600 transition duration-300"><i class="fa-solid fa-file-signature"></i></div>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white mb-3">Audit & Pembuatan Dokumen</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">Pembuatan dokumen hukum formal seperti somasi, legal opinion (pendapat hukum), uji tuntas kepatuhan hukum perusahaan (*legal due diligence*).</p>
                         </div>
                     </div>
                 </div>
@@ -304,7 +326,6 @@
         </div>
 
 
-        <!-- ID Kontainer ini sekarang page-kelompok (Sinkron dengan tombol) -->
         <div id="page-kelompok" class="page-fade-pop hidden">
             <section class="bg-black text-white py-16">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -313,62 +334,75 @@
                 </div>
             </section>
 
-            <section class="py-24 bg-white">
+            <section class="py-24 bg-white dark:bg-neutral-900 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
                         
-                        <div class="text-center group">
-                            <div class="w-full h-80 bg-neutral-200 overflow-hidden mb-6 relative border border-neutral-300">
-                                <img src="./assets/images/profile idoy.png" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Founder">
+                        <!-- Anggota 1 -->
+                        <div class="text-center group cursor-pointer">
+                            <!-- Bingkai Foto Baru dengan Efek Premium -->
+                            <div class="w-full h-80 bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-6 relative border-2 border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm transition-all duration-500 group-hover:border-red-600 group-hover:shadow-xl group-hover:shadow-red-600/20 group-hover:-translate-y-2">
+                                <img src="./assets/images/profile idoy.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-in-out" alt="Founder">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <h3 class="brand-font text-lg font-bold text-black">Muhammad Ridho Fadhillah</h3>
-                            <p class="text-red-600 text-xs font-semibold uppercase tracking-wider mt-1">1253010128</p>
-                            <p class="text-neutral-500 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam </p>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white group-hover:text-red-600 transition duration-300">Muhammad Ridho Fadhillah</h3>
+                            <p class="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mt-1">1253010128</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam </p>
                         </div>
 
-                        <div class="text-center group">
-                            <div class="w-full h-80 bg-neutral-200 overflow-hidden mb-6 relative border border-neutral-300">
-                                <img src="./assets/images/mutiara.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Partner 1">
+                        <!-- Anggota 2 -->
+                        <div class="text-center group cursor-pointer">
+                            <div class="w-full h-80 bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-6 relative border-2 border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm transition-all duration-500 group-hover:border-red-600 group-hover:shadow-xl group-hover:shadow-red-600/20 group-hover:-translate-y-2">
+                                <img src="./assets/images/mutiara.jpeg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-in-out" alt="Partner 1">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <h3 class="brand-font text-lg font-bold text-black">Mutiara Nazwa Hakim</h3>
-                            <p class="text-red-600 text-xs font-semibold uppercase tracking-wider mt-1">1253010102</p>
-                            <p class="text-neutral-500 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white group-hover:text-red-600 transition duration-300">Mutiara Nazwa Hakim</h3>
+                            <p class="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mt-1">1253010102</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
                         </div>
 
-                        <div class="text-center group">
-                            <div class="w-full h-80 bg-neutral-200 overflow-hidden mb-6 relative border border-neutral-300">
-                                <img src="./assets/images/azmi.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Partner 2">
+                        <!-- Anggota 3 -->
+                        <div class="text-center group cursor-pointer">
+                            <div class="w-full h-80 bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-6 relative border-2 border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm transition-all duration-500 group-hover:border-red-600 group-hover:shadow-xl group-hover:shadow-red-600/20 group-hover:-translate-y-2">
+                                <img src="./assets/images/azmi.jpeg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-in-out" alt="Partner 2">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <h3 class="brand-font text-lg font-bold text-black">Azmi Anindya Purnama</h3>
-                            <p class="text-red-600 text-xs font-semibold uppercase tracking-wider mt-1">1253010093</p>
-                            <p class="text-neutral-500 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white group-hover:text-red-600 transition duration-300">Azmi Anindya Purnama</h3>
+                            <p class="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mt-1">1253010093</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
                         </div>
 
-                        <div class="text-center group">
-                            <div class="w-full h-80 bg-neutral-200 overflow-hidden mb-6 relative border border-neutral-300">
-                                <img src="./assets/images/rehan.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Associate 1">
+                        <!-- Anggota 4 -->
+                        <div class="text-center group cursor-pointer">
+                            <div class="w-full h-80 bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-6 relative border-2 border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm transition-all duration-500 group-hover:border-red-600 group-hover:shadow-xl group-hover:shadow-red-600/20 group-hover:-translate-y-2">
+                                <img src="./assets/images/rehan.jpeg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-in-out" alt="Associate 1">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <h3 class="brand-font text-lg font-bold text-black">Muhammad Raihan </h3>
-                            <p class="text-red-600 text-xs font-semibold uppercase tracking-wider mt-1">1253010143</p>
-                            <p class="text-neutral-500 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white group-hover:text-red-600 transition duration-300">Muhammad Raihan </h3>
+                            <p class="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mt-1">1253010143</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
                         </div>
 
-                        <div class="text-center group">
-                            <div class="w-full h-80 bg-neutral-200 overflow-hidden mb-6 relative border border-neutral-300">
-                                <img src="./assets/images/ghaly foto.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Associate 2">
+                        <!-- Anggota 5 -->
+                        <div class="text-center group cursor-pointer">
+                            <div class="w-full h-80 bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-6 relative border-2 border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm transition-all duration-500 group-hover:border-red-600 group-hover:shadow-xl group-hover:shadow-red-600/20 group-hover:-translate-y-2">
+                                <img src="./assets/images/ghaly foto.jpeg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-in-out" alt="Associate 2">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <h3 class="brand-font text-lg font-bold text-black">Moh Ghaly Alfayadh </h3>
-                            <p class="text-red-600 text-xs font-semibold uppercase tracking-wider mt-1">1253010117</p>
-                            <p class="text-neutral-500 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white group-hover:text-red-600 transition duration-300">Moh Ghaly Alfayadh </h3>
+                            <p class="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mt-1">1253010117</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
                         </div>
 
-                        <div class="text-center group">
-                            <div class="w-full h-80 bg-neutral-200 overflow-hidden mb-6 relative border border-neutral-300">
-                                <img src="./assets/images/iki foto.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Associate 3">
+                        <!-- Anggota 6 -->
+                        <div class="text-center group cursor-pointer">
+                            <div class="w-full h-80 bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-6 relative border-2 border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm transition-all duration-500 group-hover:border-red-600 group-hover:shadow-xl group-hover:shadow-red-600/20 group-hover:-translate-y-2">
+                                <img src="./assets/images/iki foto.jpeg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700 ease-in-out" alt="Associate 3">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
-                            <h3 class="brand-font text-lg font-bold text-black">Mohammad Rifqi Jaoharul Falah</h3>
-                            <p class="text-red-600 text-xs font-semibold uppercase tracking-wider mt-1">1253010127</p>
-                            <p class="text-neutral-500 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
+                            <h3 class="brand-font text-lg font-bold text-black dark:text-white group-hover:text-red-600 transition duration-300">Mohammad Rifqi Jaoharul Falah</h3>
+                            <p class="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mt-1">1253010127</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-xs mt-3 px-4">Mahasiswa Hukum Keluarga Islam</p>
                         </div>
 
                     </div>
@@ -385,42 +419,41 @@
                 </div>
             </section>
 
-            <section class="py-24 bg-neutral-50">
+            <section class="py-24 bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
                         <div class="lg:col-span-1 space-y-8">
-                            <div class="bg-black text-white p-8 border-t-4 border-red-600 shadow">
+                            <div class="bg-black text-white p-8 border-t-4 border-red-600 shadow rounded-b-sm">
                                 <h3 class="brand-font text-lg font-bold mb-6 tracking-wide uppercase">Informasi Kontak</h3>
                                 <div class="space-y-6 text-sm">
-                                    <div class="flex items-start">
-                                        <i class="fa-solid fa-location-dot text-red-500 mt-1 mr-4 text-base"></i>
-                                        <a href="https://www.google.com/maps/place/UIN+Sunan+Gunung+Djati+Bandung/@-6.9311425,107.7151866,17z/data=!3m1!4b1!4m6!3m5!1s0x2e68c302db3434f5:0xdf4aacdb8618199c!8m2!3d-6.9311478!4d107.7177615!16s%2Fg%2F11lbcdt8gq?entry=ttu&g_ep=EgoyMDI2MDcwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">Universitas Islam Negeri Sunan Gunung Djati, Jl. AH. Nasution No.105, Cipadung Wetan, Kec. Cibiru, Kota Bandung, Jawa Barat 40614</a>
+                                    <div class="flex items-start group">
+                                        <i class="fa-solid fa-location-dot text-red-500 mt-1 mr-4 text-base group-hover:bounce transform duration-300"></i>
+                                        <a href="https://www.google.com/maps/place/UIN+Sunan+Gunung+Djati+Bandung" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">Universitas Islam Negeri Sunan Gunung Djati, Jl. AH. Nasution No.105, Cipadung Wetan, Kec. Cibiru, Kota Bandung, Jawa Barat 40614</a>
                                     </div>
-                                    <div class="flex items-center">
-                                        <i class="fa-solid fa-phone text-red-500 mr-4 text-base"></i>
-                                        <a href="https://wa.me/6281219849905?text=Halo%20Lex%20Imperia,%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20hukum." target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">+6281219849905</a>
+                                    <div class="flex items-center group">
+                                        <i class="fa-solid fa-phone text-red-500 mr-4 text-base group-hover:scale-110 transition duration-300"></i>
+                                        <a href="https://wa.me/6281219849905?text=Halo%20Lex%20Imperia" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">+6281219849905</a>
                                     </div>
-                                    <!-- Bagian Email Utama: Ditambahkan id khusus -->
-                                    <div class="flex items-center">
-                                        <i class="fa-solid fa-envelope text-red-500 mr-4 text-base"></i>
+                                    <div class="flex items-center group">
+                                        <i class="fa-solid fa-envelope text-red-500 mr-4 text-base group-hover:translate-x-1 transition duration-300"></i>
                                         <a id="email-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition">Obynotkuyy@gmail.com</a>
                                     </div>
                                 </div>
                             </div>
-                            <div class="bg-white p-6 border border-neutral-200 text-center">
-                                <h4 class="font-bold text-black mb-2">Jam Buka Operasional</h4>
-                                <p class="text-xs text-neutral-600">Senin - Jumat: 09.00 - 17.00 WIB</p>
-                                <p class="text-xs text-neutral-400 mt-1">Konsultasi Darurat Akhir Pekan via Perjanjian Tertulis</p>
+                            <div class="bg-white dark:bg-neutral-800 p-6 border border-neutral-200 dark:border-neutral-700 text-center rounded-sm">
+                                <h4 class="font-bold text-black dark:text-white mb-2">Jam Buka Operasional</h4>
+                                <p class="text-xs text-neutral-600 dark:text-neutral-300">Senin - Jumat: 09.00 - 17.00 WIB</p>
+                                <p class="text-xs text-neutral-400 dark:text-neutral-500 mt-1">Konsultasi Darurat Akhir Pekan via Perjanjian Tertulis</p>
                             </div>
                         </div>
 
                         <div class="lg:col-span-2">
-                            <div class="w-full h-96 bg-neutral-300 border border-neutral-200 flex items-center justify-center relative">
-                                <div class="absolute inset-0 bg-cover bg-center opacity-70 filter grayscale" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000');"></div>
-                                <div class="relative z-10 bg-black/90 text-white p-6 max-w-sm text-center border-l-2 border-red-600">
+                            <div class="w-full h-96 bg-neutral-300 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-70 filter grayscale group-hover:scale-105 group-hover:filter-none transition duration-700" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000');"></div>
+                                <div class="relative z-10 bg-black/90 text-white p-6 max-w-sm text-center border-l-2 border-red-600 backdrop-blur-sm">
                                     <h3 class="brand-font text-base font-bold mb-2">Lokasi Utama Strategis</h3>
                                     <p class="text-xs text-neutral-300 mb-4">Aksesibilitas mudah bagi klien korporasi maupun individu di pusat bisnis.</p>
-                                    <a href="#daftar" class="text-xs font-bold text-red-500 uppercase tracking-wider hover:text-white transition">Jadwalkan Pertemuan Tatap Muka &rarr;</a>
+                                    <a href="#daftar" class="text-xs font-bold text-red-500 uppercase tracking-wider hover:text-white transition duration-300">Jadwalkan Pertemuan Tatap Muka &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -438,37 +471,37 @@
                 </div>
             </section>
 
-            <section class="py-24 bg-white">
+            <section class="py-24 bg-white dark:bg-neutral-900 transition-colors duration-300">
                 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="bg-neutral-50 p-8 sm:p-12 border border-neutral-200 shadow-sm">
-                        <h3 class="brand-font text-xl font-bold text-black mb-2">Ajukan Pertanyaan Kasus</h3>
-                        <p class="text-xs text-neutral-500 mb-8">Seluruh data yang Anda kirimkan bersifat rahasia dan dilindungi hak imunitas advokat.</p>
+                    <div class="bg-neutral-50 dark:bg-neutral-800 p-8 sm:p-12 border border-neutral-200 dark:border-neutral-700 shadow-sm rounded-sm">
+                        <h3 class="brand-font text-xl font-bold text-black dark:text-white mb-2">Ajukan Pertanyaan Kasus</h3>
+                        <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-8">Seluruh data yang Anda kirimkan bersifat rahasia dan dilindungi hak imunitas advokat.</p>
                         
                         <div id="form-alert" class="hidden mb-6 p-4 rounded text-sm font-medium"></div>
 
                         <form id="consultationForm" onsubmit="handleFormSubmit(event)" novalidate class="space-y-6">
                             <div>
-                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">Nama Lengkap *</label>
-                                <input type="text" id="fullName" class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-black transition bg-white" placeholder="Contoh: Ahmad Wijaya">
+                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-2">Nama Lengkap *</label>
+                                <input type="text" id="fullName" class="w-full border border-neutral-300 dark:border-neutral-600 px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-red-600 transition bg-white dark:bg-neutral-900 text-black dark:text-white rounded-sm" placeholder="Contoh: Ahmad Wijaya">
                                 <span id="err-fullName" class="text-red-600 text-xs mt-1 block hidden">Nama lengkap wajib diisi.</span>
                             </div>
                             
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
-                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">Alamat Email *</label>
-                                    <input type="email" id="email" class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-black transition bg-white" placeholder="ahmad@email.com">
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-2">Alamat Email *</label>
+                                    <input type="email" id="email" class="w-full border border-neutral-300 dark:border-neutral-600 px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-red-600 transition bg-white dark:bg-neutral-900 text-black dark:text-white rounded-sm" placeholder="ahmad@email.com">
                                     <span id="err-email" class="text-red-600 text-xs mt-1 block hidden">Masukkan alamat email yang valid.</span>
                                 </div>
                                 <div>
-                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">Nomor HP / WhatsApp *</label>
-                                    <input type="tel" id="phone" class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-black transition bg-white" placeholder="081234567xxx">
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-2">Nomor HP / WhatsApp *</label>
+                                    <input type="tel" id="phone" class="w-full border border-neutral-300 dark:border-neutral-600 px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-red-600 transition bg-white dark:bg-neutral-900 text-black dark:text-white rounded-sm" placeholder="081234567xxx">
                                     <span id="err-phone" class="text-red-600 text-xs mt-1 block hidden">Masukkan nomor HP aktif (minimal 9 digit).</span>
                                 </div>
                             </div>
 
                             <div>
-                                <label for="category" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">Kategori Hukum</label>
-                                <select id="category" class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-black transition bg-white">
+                                <label for="category" class="block text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-2">Kategori Hukum</label>
+                                <select id="category" class="w-full border border-neutral-300 dark:border-neutral-600 px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-red-600 transition bg-white dark:bg-neutral-900 text-black dark:text-white rounded-sm">
                                     <option value="Perdata">Hukum Perdata / Sengketa</option>
                                     <option value="Pidana">Hukum Pidana</option>
                                     <option value="Bisnis">Bisnis & Korporasi</option>
@@ -478,13 +511,13 @@
                             </div>
 
                             <div>
-                                <label for="description" class="block text-xs font-bold uppercase tracking-wider text-black mb-2">Deskripsi Singkat Perkara / Kasus *</label>
-                                <textarea id="description" rows="5" class="w-full border border-neutral-300 px-4 py-3 text-sm focus:outline-none focus:border-black transition bg-white" placeholder="Jelaskan secara singkat kronologi atau pertanyaan hukum yang ingin dikonsultasikan..."></textarea>
+                                <label for="description" class="block text-xs font-bold uppercase tracking-wider text-black dark:text-white mb-2">Deskripsi Singkat Perkara / Kasus *</label>
+                                <textarea id="description" rows="5" class="w-full border border-neutral-300 dark:border-neutral-600 px-4 py-3 text-sm focus:outline-none focus:border-black dark:focus:border-red-600 transition bg-white dark:bg-neutral-900 text-black dark:text-white rounded-sm" placeholder="Jelaskan secara singkat kronologi atau pertanyaan hukum yang ingin dikonsultasikan..."></textarea>
                                 <span id="err-description" class="text-red-600 text-xs mt-1 block hidden">Deskripsi perkara wajib diisi (minimal 20 karakter).</span>
                             </div>
 
                             <div>
-                                <button type="submit" class="w-full bg-black hover:bg-neutral-900 text-white font-bold text-xs uppercase tracking-widest py-4 transition duration-300">
+                                <button type="submit" class="w-full bg-black hover:bg-neutral-900 dark:bg-red-600 dark:hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest py-4 transition duration-300 rounded-sm hover:shadow-lg">
                                     Kirim Permohonan Konsultasi
                                 </button>
                             </div>
@@ -500,14 +533,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
                 <div>
-                    <span class="brand-font text-xl font-bold tracking-wider">LEX<span class="text-red-600">IMPERIA</span></span>
+                    <span class="brand-font text-xl font-bold tracking-wider logo-hover-glow transition-all duration-300 cursor-pointer inline-block">LEX<span class="text-red-600">IMPERIA</span></span>
                     <p class="text-neutral-500 text-xs mt-1">&copy; 2026 Lex Imperia. Hak Cipta Dilindungi.</p>
                 </div>
                 <div class="flex justify-center space-x-6 text-neutral-400">
-                    <a href="https://wa.me/6281219849905?text=Halo%20Lex%20Imperia,%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20hukum." target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-                    <!-- Bagian Email Footer: Ditambahkan id khusus -->
-                    <a id="email-footer-link" href="#" target="_blank" class="hover:text-red-500 transition"><i class="fa-solid fa-envelope text-lg"></i></a>
-                    <a href="https://www.instagram.com/idoyyskna_23/" target="_blank" class="hover:text-red-500 transition"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="https://wa.me/6281219849905" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 hover:scale-125 transform transition duration-300"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                    <a id="email-footer-link" href="#" target="_blank" class="hover:text-red-500 hover:scale-125 transform transition duration-300"><i class="fa-solid fa-envelope text-lg"></i></a>
+                    <a href="https://www.instagram.com/idoyyskna_23/" target="_blank" class="hover:text-red-500 hover:scale-125 transform transition duration-300"><i class="fa-brands fa-instagram text-lg"></i></a>
                 </div>
                <div class="flex justify-end text-neutral-500 text-xs">
                 <span class="font-semibold mr-1 whitespace-nowrap">Disclaimer:</span>
@@ -566,7 +598,7 @@
                 if (idx === activeIndex) {
                     link.className = "nav-link text-red-500 border-b-2 border-red-600 pb-1 transition duration-300";
                 } else {
-                    link.className = "nav-link text-neutral-300 hover:text-white pb-1 transition duration-300";
+                    link.className = "nav-link text-neutral-300 hover:text-white pb-1 transition duration-300 hover:scale-105 transform";
                 }
             });
 
@@ -580,7 +612,6 @@
             });
         }
 
-        // --- ANTI REFRESH (SISTEM DETEKSI CEGAH KOTAK PUTIH KOSONG) ---
         function checkAndRouteHash() {
             const currentHash = window.location.hash.replace('#', '').trim();
             if (pages.includes(currentHash)) {
@@ -593,22 +624,17 @@
 
         window.addEventListener('hashchange', checkAndRouteHash);
 
-        // --- LOGIKA DETEKSI SMART EMAIL LINK (MOBILE APP vs DESKTOP BROWSER) ---
         function setupSmartEmailLinks() {
             const contactEmail = document.getElementById('email-contact-link');
             const footerEmail = document.getElementById('email-footer-link');
-            
-            // Cek user agent perangkat genggam
             const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
             
             const applyEmailHref = (element) => {
                 if (!element) return;
                 if (isMobile) {
-                    // Menggunakan mailto: agar handphone otomatis membuka aplikasi Gmail / Email default bawaan HP
                     element.setAttribute('href', 'mailto:Obynotkuyy@gmail.com?subject=Konsultasi%20Hukum%20Lex%20Imperia');
-                    element.removeAttribute('target'); // Hapus blank target agar tidak meninggalkan browser tab putih kosong
+                    element.removeAttribute('target');
                 } else {
-                    // Jika di komputer/desktop, tetap buka via situs web resmi gmail tab baru
                     element.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=Obynotkuyy@gmail.com&su=Konsultasi%20Hukum%20Lex%20Imperia');
                 }
             };
@@ -616,6 +642,40 @@
             applyEmailHref(contactEmail);
             applyEmailHref(footerEmail);
         }
+
+        // --- LOGIKA TOGGLE DARK / LIGHT MODE ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = "fa-solid fa-moon";
+                themeIconMobile.className = "fa-solid fa-moon";
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = "fa-solid fa-sun text-yellow-400";
+                themeIconMobile.className = "fa-solid fa-sun text-yellow-400";
+            }
+        }
+
+        // Cek preferensi user sebelumnya saat halaman dimuat
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.className = "fa-solid fa-sun text-yellow-400";
+            themeIconMobile.className = "fa-solid fa-sun text-yellow-400";
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeIcon.className = "fa-solid fa-moon";
+            themeIconMobile.className = "fa-solid fa-moon";
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobileBtn.addEventListener('click', toggleTheme);
 
         window.addEventListener('DOMContentLoaded', () => {
             checkAndRouteHash();
